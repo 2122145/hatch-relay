@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跳转中</title><style>body{font-family:-apple-system,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;background:#faf6f0;color:#333}main{text-align:center;padding:24px}a{display:inline-block;margin-top:16px;padding:12px 28px;border-radius:999px;background:#2f6b4f;color:#fff;text-decoration:none}</style></head>
+<body><main><p id="msg">正在打开聊天…</p><a id="btn" href="#" style="display:none">点这里打开</a></main>
+<script>
+(function(){
+  var m = location.hash.match(/t=([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/);
+  if(!m){ document.getElementById('msg').textContent='链接无效'; return; }
+  var url = 'hatch://thread/' + m[1];
+  var btn = document.getElementById('btn'); btn.href = url; btn.style.display='inline-block';
+  setTimeout(function(){ location.href = url; }, 600);
+})();
+</script></body></html>
